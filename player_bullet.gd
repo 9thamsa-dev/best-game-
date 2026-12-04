@@ -10,10 +10,14 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-var speed = 0
+var speed = 500
 var direction = Vector2.UP
 
 func _physics_process(delta):
 	position += speed * direction * delta
-	if Input.is_action_pressed("z"):
-		speed = 500
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	queue_free()
+
+
+	

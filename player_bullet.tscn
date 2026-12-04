@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://brho7c06yop5s"]
+
+[ext_resource type="Texture2D" uid="uid://bnhrshgukiial" path="res://icon.svg" id="1_mbmgk"]
+[ext_resource type="Script" uid="uid://bdddg74hg0teb" path="res://player_bullet.gd" id="1_oxuh6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1nb7"]
+size = Vector2(27, 58.5)
+
+[node name="player_bullet" type="Area2D" unique_id=459390395]
+script = ExtResource("1_oxuh6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=59993119]
+position = Vector2(8.34465e-07, -2.861023e-06)
+scale = Vector2(0.234375, 0.48437494)
+texture = ExtResource("1_mbmgk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=534570039]
+shape = SubResource("RectangleShape2D_p1nb7")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1690717934]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
