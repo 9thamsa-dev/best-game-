@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cilqfctek4lxs"]
+
+[ext_resource type="Script" uid="uid://875f2j1kkyln" path="res://boss_bullet.gd" id="1_ybu4u"]
+[ext_resource type="Texture2D" uid="uid://bnhrshgukiial" path="res://icon.svg" id="2_rcspk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7fxoc"]
+radius = 22.090721
+
+[node name="boss_bullet" type="Area2D" unique_id=519333726]
+script = ExtResource("1_ybu4u")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=619272107]
+position = Vector2(-0.5, -0.5)
+scale = Vector2(0.25781247, 0.25781247)
+texture = ExtResource("2_rcspk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2086007601]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_7fxoc")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1007637805]
