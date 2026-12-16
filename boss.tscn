@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bnhrshgukiial" path="res://icon.svg" id="1_0bnu1"]
 [ext_resource type="Script" uid="uid://cj7seig7lxerk" path="res://boss.gd" id="1_6xxrv"]
+[ext_resource type="Script" uid="uid://drgr2ldhmadvc" path="res://boss_area.gd" id="3_skx2t"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6xxrv"]
 size = Vector2(114, 114)
@@ -11,8 +12,6 @@ size = Vector2(114, 114)
 
 [node name="boss" type="CharacterBody2D" unique_id=219854078]
 script = ExtResource("1_6xxrv")
-rotation_change = 1.0
-step = 1.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2018409236]
 texture = ExtResource("1_0bnu1")
@@ -21,8 +20,11 @@ texture = ExtResource("1_0bnu1")
 shape = SubResource("RectangleShape2D_6xxrv")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1712179015]
+script = ExtResource("3_skx2t")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2033916922]
 shape = SubResource("RectangleShape2D_skx2t")
+
+[node name="rotater" type="Node2D" parent="." unique_id=1026778450]
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

@@ -1,31 +1,41 @@
 extends CharacterBody2D
+class_name boss
 
 var health = 40 #final health should be 500-700
 
-var theta: float = 0.0
 @onready var boss_bullet = preload("res://boss_bullet.tscn")
-@export_range(0, 2*PI)var rotation_change: float = 0.0
-@export var spawnpoints: int = 4
-@export_range(0, 2*PI)var step: float = 0.0
-var coordinates: Vector2 = self.position
-var speed = 300
-var direction = Vector2.RIGHT
+var spawnpoint_count = 4
+var radius = 100
+var rotate_speed = 100
+@onready var rotater = $rotater
 
-func _physics_process(delta: float) -> void:
-	global_position = Vector2(450, 200)
-	spawn_bullet(30)
-
-func spawn_bullet(angle):
-	theta = angle + rotation_change
+func _process(delta: float) -> void:
 	
-	for number in range(spawnpoints):
-		var x_component = sin(angle + step*number)
-		var y_component = cos(angle + step*number)
-		var boss_bullet_spawn = boss_bullet.instantiate()
-		boss_bullet_spawn.direction = Vector2(x_component, y_component)
-		boss_bullet_spawn.position = self.position
-		boss_bullet_spawn.speed = speed
-		get_parent().add_child(boss_bullet_spawn)
+	global_position = Vector2(450, 300)
+	
+	var step = 2 * PI / spawnpoint_count
+	
+	for i in range(spawnpoint_count):
+		var spawnpoint = Node2D.new()
+		var pos = Vector2(radius, 0).rotated(step * i)
+		spawnpoint.position = pos
+		spawnpoint.rotation = pos.angle()
+		rotater.add_child(spawnpoint)
+		
+		var new_rotation = rotater.rotation_degrees + rotate_speed * delta 
+		rotater.rotation_degrees = fmod(new_rotation, 360)
+	
+	for s in rotater.get_children():
+		var cooldown_time = 0.1
+		var cooldown_timer = 0.0
+		cooldown_timer = max(0.0, cooldown_timer - delta)
+		if cooldown_timer == 0.0:
+			var bullet_spawn = boss_bullet.instantiate()
+			get_parent().add_child(bullet_spawn)
+			bullet_spawn.position = s.global_position
+			bullet_spawn.rotation = s.global_rotation
+			cooldown_timer = cooldown_time
+
 
 func _on_area_entered(area: Area2D) -> void:
 	if area is player_bullet:
