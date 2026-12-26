@@ -3,14 +3,22 @@
 [ext_resource type="Script" uid="uid://b8jgd6ujdqar2" path="res://player.gd" id="1_ij6vw"]
 [ext_resource type="Texture2D" uid="uid://bnhrshgukiial" path="res://icon.svg" id="2_ghijl"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1nb7"]
-size = Vector2(112, 100)
+[sub_resource type="CircleShape2D" id="CircleShape2D_lnbgr"]
+radius = 32.01562
 
 [node name="player" type="CharacterBody2D" unique_id=2087321222]
 script = ExtResource("1_ij6vw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1156188486]
+position = Vector2(3.5762787e-07, 0)
+scale = Vector2(0.5625, 0.6875)
 texture = ExtResource("2_ghijl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=624686463]
-shape = SubResource("RectangleShape2D_p1nb7")
+shape = SubResource("CircleShape2D_lnbgr")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1546719982]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1342010248]
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

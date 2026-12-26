@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dc5eifpo8jert"]
+
+[ext_resource type="Script" uid="uid://dp0nne0uaafll" path="res://sac_bullet.gd" id="1_tdjjv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgro4"]
+size = Vector2(30, 47)
+
+[node name="sac_bullet" type="Area2D" unique_id=382761900]
+script = ExtResource("1_tdjjv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1841326717]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.0
+offset_top = -26.0
+offset_right = 17.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9843137, 0.18039216, 0.1882353, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1044677513]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_vgro4")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1322179175]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
